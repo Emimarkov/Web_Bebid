@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
+@config "../../tailwind.config.ts";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FBF6F6; /* Empezamos en claro */
+  --foreground: #0A0A0A; /* Texto oscuro por defecto */
+  
+  /* Custom Palette Variables */
+  --racing-red: #E31C23;
+  --arctic-blue: #0072BC;
+  --stark-white: #FFFFFF;
+  --deep-carbon: #0A0A0A;
+  --electric-cyan: #00F0FF;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-racing-red: var(--racing-red);
+  --color-arctic-blue: var(--arctic-blue);
+  --color-stark-white: var(--stark-white);
+  --color-deep-carbon: var(--deep-carbon);
+  --color-electric-cyan: var(--electric-cyan);
+  
+  --font-bebas: var(--font-bebas);
+  --font-jakarta: var(--font-jakarta);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-bebas), cursive;
 }
